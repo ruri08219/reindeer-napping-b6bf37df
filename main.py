@@ -264,6 +264,10 @@ def santa(x, y, s=1.0):
     line(cx, cy, cx - 3 * s, cy - 12 * s, 3.4 * s, RED_D)
     circle(cx - 13 * s, cy - 19 * s, 6 * s, GOLD)
     circle(cx + 13 * s, cy - 19 * s, 6 * s, GOLD)
+    # the clock is RINGING (motion arcs) — and the reindeer sleeps through it
+    for rr in (30 * s, 40 * s):
+        arc(cx, cy, rr, math.pi * 1.15, math.pi * 1.55, 4.5 * s, GOLD)
+        arc(cx, cy, rr, math.pi * 1.85, math.pi * 2.25, 4.5 * s, GOLD)
 
 
 def bells_on_strap(pts):
@@ -277,8 +281,11 @@ def candidate_a():
     background()
     sleigh(640, 726)
     # Santa tiptoes in BEHIND the reindeer (drawn first, body overlaps his feet)
-    santa(544, 614, 0.92)
-    glow(544, 484, 150, WARM, 0.16)
+    santa(528, 602, 1.06)
+    glow(528, 470, 160, WARM, 0.16)
+    # Santa's tiptoe footprints in the snow, from the sleigh to the sleeper
+    for (fx, fy) in [(640, 742), (606, 758), (572, 742), (538, 760), (504, 746)]:
+        ellipse(fx, fy, 17, 7, SNOW_SH, 0.85, rot=0.25)
     # ---- reindeer sprawled asleep on its side, center-left ----
     ellipse(370, 752, 250, 46, SNOW_SH, 0.8)  # body shadow
     # tucked legs (folded, hooves up = deeply asleep)
@@ -310,6 +317,14 @@ def candidate_a():
     ellipse(282, 758, 20, 12, INK, rot=0.4)
     ellipse(512, 742, 64, 24, BROWN_D, rot=-0.3)
     ellipse(552, 758, 20, 12, INK, rot=-0.3)
+    # an untouched carrot by the nose: too asleep to eat his Christmas Eve snack
+    polygon([(128, 738), (196, 756), (132, 764)], (238, 122, 42))
+    polygon([(128, 738), (196, 756), (140, 750)], (248, 150, 72))
+    line(130, 744, 108, 728, 7, GREEN)
+    line(132, 750, 106, 744, 7, GREEN)
+    line(134, 756, 112, 762, 7, GREEN)
+    line(158, 750, 166, 760, 4, (200, 92, 30))
+    line(176, 755, 182, 762, 4, (200, 92, 30))
     # drool puddle + drip
     ellipse(96, 724, 34, 9, (168, 206, 240), 0.9)
     bezier((88, 700), (84, 712), (86, 718), (92, 722), 5, (168, 206, 240))
